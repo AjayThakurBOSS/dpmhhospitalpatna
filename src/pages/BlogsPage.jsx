@@ -129,12 +129,13 @@ const BlogsPage = ({ onBlogTitleChange }) => {
                 <HeroContainer>
                     <Breadcrumb>
                         <a href="/">Home</a>
-                        <ChevronRight size={18} />
+                        <ChevronRight size={16} style={{marginTop:'4px'}}/>
                         <span>Blogs</span>
                         {currentBlogTitle && (
                             <>
-                                <ChevronRight size={18} />
-                                <span>{currentBlogTitle}</span>
+                                <ChevronRight size={16} style={{marginTop:'4px'}}/>
+                                
+                                <TruncatedTitle>{currentBlogTitle}</TruncatedTitle>
                             </>
                         )}
                     </Breadcrumb>
@@ -166,12 +167,13 @@ const BlogsPage = ({ onBlogTitleChange }) => {
             <HeroContainer>
                 <Breadcrumb>
                     <a href="/">Home</a>
-                    <ChevronRight size={18} />
+                    <ChevronRight size={16} style={{marginTop:'4px'}} />
                     <span>Blogs</span>
                     {currentBlogTitle && (
                         <>
-                            <ChevronRight size={18} />
-                            <span>{currentBlogTitle}</span>
+                            <ChevronRight size={16} style={{marginTop:'4px'}} />
+                             
+                            <TruncatedTitle>{currentBlogTitle}</TruncatedTitle>
                         </>
                     )}
                 </Breadcrumb>
@@ -211,7 +213,7 @@ const BlogsPage = ({ onBlogTitleChange }) => {
 
                 {selectedBlog && blogs.length > 1 && (
                     <RelatedBlogsSection>
-                        <h2>Related Health Blogs for you</h2>
+                        <h2>Related Health Blogs</h2>
                         <RelatedBlogsGrid>
                             {blogs
                                 .filter(blog => blog.slug !== selectedBlog.slug)
@@ -317,7 +319,7 @@ const HeroContainer = styled.section`
 
 const Breadcrumb = styled.nav`
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
   gap: 8px;
   font-size: 1.1rem;
@@ -325,6 +327,10 @@ const Breadcrumb = styled.nav`
   position: absolute;
   top: 50px;
   left: 30px;
+  @media (max-width: 600px){
+   
+   font-size: 14px;
+  }
 
   a {
     color: #fff;
@@ -338,6 +344,24 @@ const Breadcrumb = styled.nav`
 
   span {
     opacity: 0.8;
+    word-break: normal;
+  }
+`;
+
+const TruncatedTitle = styled.span`
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  vertical-align: middle;
+  
+  @media (max-width: 768px) {
+    max-width: 150px;
+  }
+  
+  @media (max-width: 480px) {
+    max-width: 120px;
   }
 `;
 
@@ -346,12 +370,14 @@ const Title = styled.h1`
   font-weight: 700;
   margin-bottom: 12px;
   text-align: left;
-  margin-top: 10px;
+  margin-top: 20px;
   position: absolute;
   top: 70px;
   left: 30px;
   @media (max-width: 768px) {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+    margin-top:10px;
+    
   }
 `;
 
@@ -359,17 +385,20 @@ const BlogContainer = styled.div`
     z-index: 9;
     background-color: #ffffff;
     width: 100vw;
-    margin: 40px auto;
-    padding: 30px 20px 10px 20px;
+  
+    padding: 10px;
     font-family: 'Arial', sans-serif;
     color: #343a40;
     position: relative;
-    margin-top:-100px;
+    margin-top:-80px;
     border-top-right-radius: 40px ;
     border-top-left-radius: 40px ;
     min-height: 100vh;
     @media (min-width: 900px){
-        max-width: 1300px;
+        max-width: 1400px;
+    margin: 40px auto;
+    padding: 30px 20px 10px 20px;
+    margin-top:-100px;
     }
 
 `;
@@ -380,14 +409,14 @@ const LayoutGrid = styled.div`
     margin-bottom: 50px;
 
     @media (max-width: 992px) {
-        flex-direction: column;
+        flex-direction: column-reverse;
     }
 `;
 
 const MainContentArea = styled.section`
     flex: 7;
     background: #fff;
-    padding: 30px;
+    padding: 10px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     position: relative;
@@ -398,11 +427,14 @@ const MainContentArea = styled.section`
         font-size: 2.5em;
         margin-bottom: 0.4em;
         font-weight: 600;
+        @media (max-width: 600px){
+           font-size: 1.5em;
+        }
     }
     
     h2 {
         color: #343a40;
-        font-size: 1.8em;
+        font-size: 1.5em;
         border-bottom: 2px solid #dee2e6;
         padding-bottom: 10px;
         margin-top: 30px;
@@ -410,7 +442,7 @@ const MainContentArea = styled.section`
 
     p {
         line-height: 1.7;
-        margin-bottom: 20px;
+        margin-bottom: 0px;
         text-align: justify;
     }
 `;
@@ -494,8 +526,10 @@ const RelatedBlogsSection = styled.section`
 
 const RelatedBlogsGrid = styled.div`
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
+    
+    padding: 10px;
 `;
 
 const BlogCard = styled(Link)`
@@ -505,7 +539,7 @@ const BlogCard = styled(Link)`
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    max-width: 320px;
+    max-width: 350px;
 
     &:hover {
         transform: translateY(-5px);
@@ -520,20 +554,25 @@ const BlogCardImage = styled.img`
 `;
 
 const BlogCardContent = styled.div`
-    padding: 20px;
+    padding: 10px;
  
     h3 {
         color: #0056b3;
-        font-size: 1.2em;
+        font-size: 2.2rem;
         margin-bottom: 10px;
         line-height: 1.4;
         font-weight: 600;
+
+        @media( max-width: 600px){
+           font-size: 1rem;
+        }
     }
 
     p {
         color: #6c757d;
         font-size: 0.9em;
         margin-bottom: 15px;
+        padding:0;
     }
 `;
 
