@@ -60,6 +60,8 @@ import TestimonialCarousel from './components/TestimonialCarousel';
 import ClientFeedback from './components/ClientFeedback';
 import CookieConsent from "react-cookie-consent";
 import Blogss from './pages/resource/Blogs';
+import BlogLanding from './pages/blogs/BlogLanding';
+import BlogDetailPage from './pages/blogs/BlogDetailPage';
 
 // Page Components
 const Home = () => (
@@ -161,8 +163,8 @@ const AnimatedRoutes = () => {
         <Route path="/facilities" element={<Services />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="/careers" element={<Career />} />
-        <Route path="/resources/blogs" element={<Blogs />} />
-        <Route path="/resources/blogs/:slug" element={<Blogs />} />
+      {/*   <Route path="/resources/blogs" element={<Blogs />} />
+        <Route path="/resources/blogs/:slug" element={<Blogs />} /> */}
         <Route path='/resources/gallery' element={<GalleryPage/>} />
         <Route path='/book-appointment' element={<AppointmentPage/>} />
          <Route path='/doctors' element={<DoctorPage/>} />
@@ -191,6 +193,9 @@ const AnimatedRoutes = () => {
         <Route path="/free-treatment/cmrf" element={<CMRF />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/patient-welfare/complain-form" element={<ComplaintFormPage/>}/>
+         <Route path="/resources/blogs" element={<BlogLanding />} />
+        <Route path="/resources/blogs/:slug" element={<BlogDetailPage />} />
+        
 
       </Routes>
     </AnimatePresence>

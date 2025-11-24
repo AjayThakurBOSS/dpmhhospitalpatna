@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import BlogContent from './BlogContent';
 import RightSideLink from './RightSideLink';
 import Loader2 from '../util/Loader2';
+import BlogHomePage from './BlogHomePage';
 
 const BlogsPage = ({ onBlogTitleChange }) => {
     const [blogs, setBlogs] = useState([]);
@@ -164,6 +165,7 @@ const BlogsPage = ({ onBlogTitleChange }) => {
 
     return (
         <BlogsHome>
+            <BlogHomePage/>
             <HeroContainer>
                 <Breadcrumb>
                     <a href="/">Home</a>
