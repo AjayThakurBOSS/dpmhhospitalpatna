@@ -176,7 +176,7 @@ const BlogLanding = () => {
             ))}
           </SidebarSection>
           
-{/*           <SidebarSection>
+{/*       <SidebarSection>
             <SidebarTitle>Categories</SidebarTitle>
             <CategoryList>
               {categories.map(category => (
@@ -188,9 +188,8 @@ const BlogLanding = () => {
           </SidebarSection> */}
         </Sidebar>
       </ContentWrapper>
-    
     </PageContainer>
-          <FreeTreatment/>
+    <FreeTreatment/>
     </>
     
   );

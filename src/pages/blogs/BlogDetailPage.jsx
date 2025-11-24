@@ -114,11 +114,10 @@ const BlogDetailPage = () => {
         <BlogImage 
           src={blog.featured_image_url || blog.image_url || blog.thumbnail} 
           alt={blog.title}
-
         />
         <HeaderOverlay />
         <HeaderContent>
-          <DepartmentBadge>{getDepartment()}</DepartmentBadge>
+          {/* <DepartmentBadge>{getDepartment()}</DepartmentBadge> */}
           <BlogTitle>{blog.title}</BlogTitle>
           <BlogMeta>
             <AuthorInfo>
@@ -168,7 +167,6 @@ const BlogDetailPage = () => {
                     <RelatedBlogImage 
                       src={relatedBlog.featured_image_url} 
                       alt={relatedBlog.title}
-
                     />
                     <RelatedBlogContent>
                       <RelatedBlogTitle>
@@ -316,6 +314,12 @@ const BlogHeader = styled.div`
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    
+  @media (max-width: 768px) {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
 `;
 
 const BlogImage = styled.img`
@@ -330,7 +334,7 @@ const HeaderOverlay = styled.div`
   left: 0;
   right: 0;
   height: 60%;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  background: linear-gradient(transparent, #004AAD);
 `;
 
 const HeaderContent = styled.div`
@@ -362,7 +366,7 @@ const BlogTitle = styled.h1`
   margin: 0 0 20px 0;
   
   @media (max-width: 768px) {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
 `;
 
